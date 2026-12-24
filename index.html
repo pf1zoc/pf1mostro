@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PF1Mostro</title>
+    <base href="/pf1mostro/" />
+    <link rel="stylesheet" href="_content/PF1Mostro.Ui/css/app.css" />
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <style>
+        /* Consegna 60: barra di avanzamento del download (Blazor aggiorna --blazor-load-percentage) */
+        .avvio { max-width: 28rem; margin: 20vh auto 0; font-family: system-ui, sans-serif; text-align: center; color: #2a1518; }
+        .avvio .barra { height: .6rem; border-radius: .3rem; background: #f3dfe2; overflow: hidden; margin: 1rem 0 .4rem; }
+        .avvio .barra > div { height: 100%; width: var(--blazor-load-percentage, 0%); background: #8b1a2b; transition: width .2s; }
+        .avvio .perc::after { content: var(--blazor-load-percentage-text, ""); }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="avvio">
+            <p><strong>PF1Mostro</strong></p>
+            <div class="barra"><div></div></div>
+            <p class="perc">Scarico il programma… </p>
+            <p>Poi leggo il Bestiario (2700 mostri): qualche secondo. Le visite successive sono più rapide.</p>
+        </div>
+    </div>
+    <div id="blazor-error-ui">Si è verificato un errore. <a href="" class="reload">Ricarica</a></div>
+    <script src="js/pf1mostro.js"></script>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>
